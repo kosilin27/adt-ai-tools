@@ -144,7 +144,7 @@ test('one agent discovery entry plus one full human catalog on the case parent',
     const cells = [...rows[index].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(match => match[1]);
     assert.equal(cells.length, 13);
     assert.ok(cells[11].includes(sourceLink(tool.sourceRecord).split('>')[0] + '>'), tool.figmaNodeId);
-    const authors = tool.authors.map(author => author.trim()).filter(author => author && author !== '???');
+    const authors = clean(tool.authors);
     const authorCell = cells[6].replaceAll('<br />', '\n');
     if (!authors.length) assert.equal(authorCell, 'Нужно заполнить', tool.figmaNodeId);
     for (const author of authors) assert.ok(authorCell.includes(html(author)), tool.figmaNodeId);
